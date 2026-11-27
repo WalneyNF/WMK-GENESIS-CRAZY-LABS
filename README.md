@@ -67,3 +67,10 @@ Estudos e propostas; motor permanece v0.6.0.
 ## Pesquisa científica — Vida artificial
 
 [Estudo de vida artificial, Karl Sims e evolução de criaturas virtuais](docs/vida-artificial.html): referências originais, grafos genéticos, metodologia e demonstrador de algoritmo evolutivo.
+
+## Laboratório independente TGRE
+
+- [Abrir laboratório HTML](labs/WMK-TGRE-Lab.html)
+- [Estudo e roteiro do bingo genético](docs/tgre.html)
+
+Experimento separado do motor principal; recombinação ternária sem reposição e ponderada.
