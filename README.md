@@ -37,3 +37,9 @@ genetics.js calcula atributos e anatomias; game.js renderiza e controla o jogo; 
 **Walney Moreira Klein — walneyk@hotmail.com**
 
 [Licença MIT](LICENSE).
+
+## v0.4.0 — DNA estrutural experimental
+
+15 genes anatômicos por matriz; recombinação de valores contínuos e seleção parental de genes discretos, mutações auditáveis e superfície paramétrica. Botão Analisar DNA / herança mostra os três pais e o resultado. Criações antigas mantêm os modelos anteriores; quando utilizadas como matrizes, seus genes estruturais são aproximados. Ainda não é uma simulação física completa.
+
+[Documentação do DNA estrutural](docs/dna.html)

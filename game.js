@@ -51,7 +51,35 @@ function polygon(points,color,glow=false){let p=points.map(project);if(p.some(x=
 function box(c,s,color,angle=0,glow=false){let pts=[];for(let i=0;i<8;i++){let x=(i&1?1:-1)*s[0]/2,z=(i&4?1:-1)*s[2]/2;pts.push([c[0]+x*Math.cos(angle)+z*Math.sin(angle),c[1]+(i&2?1:-1)*s[1]/2,c[2]-x*Math.sin(angle)+z*Math.cos(angle)])}for(let f of [[0,1,3,2],[4,6,7,5],[0,4,5,1],[2,3,7,6],[0,2,6,4],[1,5,7,3]])polygon(f.map(i=>pts[i]),color,glow)}
 function ell(c,s,color,angle=0,glow=false,n=8){let pts=[];for(let j=0;j<=5;j++){let t=Math.PI*j/5;for(let i=0;i<n;i++){let a=i*2*Math.PI/n,x=Math.sin(t)*Math.cos(a)*s[0],z=Math.sin(t)*Math.sin(a)*s[2];pts.push([c[0]+x*Math.cos(angle)+z*Math.sin(angle),c[1]+Math.cos(t)*s[1],c[2]-x*Math.sin(angle)+z*Math.cos(angle)])}}for(let j=0;j<5;j++)for(let i=0;i<n;i++){let k=j*n+i,l=j*n+(i+1)%n;polygon([pts[k],pts[l],pts[l+n],pts[k+n]],color,glow)}}
 function rod(a,b,r,color){let d=norm(sub(b,a)),u=norm(cross(d,Math.abs(d[1])>.9?[1,0,0]:[0,1,0])),v=cross(d,u);let pts=[];for(let i=0;i<6;i++){let t=i*Math.PI/3,o=add(mul(u,Math.cos(t)*r),mul(v,Math.sin(t)*r));pts.push([add(a,o),add(b,o)])}for(let i=0;i<6;i++){let j=(i+1)%6;polygon([pts[i][0],pts[j][0],pts[j][1],pts[i][1]],color)}}
-function creature(c,origin,angle,t,moving){const S=c.scale||1,P=c.proportions||[1,1,1],col=c.color,ac=c.accent||0x5cefff,metal=c.material==='alloy'?0x819bad:c.material==='shell'?0x536b80:col;const bob=c.locomotion==='hover'?.24*Math.sin(t*2):0;const tf=(x,y,z)=>add(origin,[(x*Math.cos(angle)+z*Math.sin(angle))*S,(y+bob)*S,(-x*Math.sin(angle)+z*Math.cos(angle))*S]);const E=(x,y,z,a,b,d,k=col,g=false)=>ell(tf(x,y,z),[a*S,b*S,d*S],k,angle,g,10);const B=(x,y,z,a,b,d,k=metal)=>box(tf(x,y,z),[a*S,b*S,d*S],k,angle);const R=(a,b,r,k=metal)=>rod(tf(...a),tf(...b),r*S,k);const Q=(pts,k=ac)=>polygon(pts.map(v=>tf(...v)),k,true);const eye=(x,y,z,r=.105)=>E(x,y,z,r,r,r,0x8ffaff,true);const wave=i=>moving?Math.sin(t*8+i)*.32:Math.sin(t*2+i)*.045;let cy=1.2,front=1;
+
+function genomicCreature(c,origin,angle,t,moving){
+const d=c.dna,S=c.scale||1,co=c.color,ac=c.accent,third=c.thirdColor??0x73f1d8;
+const cy=.38+d.height*.32+(d.legs?.55:0)+(c.flight?.12*Math.sin(t*3):0);
+const tf=(x,y,z)=>add(origin,[(x*Math.cos(angle)+z*Math.sin(angle))*S,y*S,(-x*Math.sin(angle)+z*Math.cos(angle))*S]);
+const E=(x,y,z,a,b,e,k=co,glow=false)=>ell(tf(x,y,z),[a*S,b*S,e*S],k,angle,glow,12);
+const R=(a,b,r,k=ac)=>rod(tf(...a),tf(...b),r*S,k);
+const Q=(p,k)=>polygon(p.map(v=>tf(...v)),k);
+const n=d.segments,len=d.length,w=d.width,h=d.height;
+const axis=u=>[Math.sin(u*Math.PI)*d.curve*.5,cy+Math.sin(u*Math.PI)*d.curve*.22,(.5-u)*len*1.55];
+const rings=Math.max(12,n*3),sides=12,mesh=[];
+for(let j=0;j<=rings;j++){let u=j/rings,center=axis(u),rad=Math.max(.03,Math.pow(Math.sin(Math.PI*u),.55))*(1-.19*Math.cos(u*n*Math.PI*2));let row=[];for(let i=0;i<sides;i++){let a=i*Math.PI*2/sides;row.push(tf(center[0]+Math.cos(a)*w*.65*rad,center[1]+Math.sin(a)*h*.48*rad,center[2]));}mesh.push(row)}
+for(let j=0;j<rings;j++)for(let i=0;i<sides;i++)polygon([mesh[j][i],mesh[j][(i+1)%sides],mesh[j+1][(i+1)%sides],mesh[j+1][i]],j%Math.max(2,Math.floor(rings/n))===0?ac:co);
+const front=axis(.06),back=axis(.92),head=[front[0],cy+h*.14,front[2]+.12];
+E(...head,w*.35+.12,h*.27+.1,.19+d.snout*.38,co);
+if(d.snout>.15)E(head[0],head[1]-.04,head[2]+.19+d.snout*.25,w*.23+.06,h*.15+.06,.08+d.snout*.37,ac);
+if(d.beak>.15){let [x,y,z]=head;Q([[x-.13,y,z+.2],[x+.13,y,z+.2],[x,y-.13,z+.2+d.beak*.45]],0xffbc62)}
+for(let s of [-1,1])E(head[0]+s*(w*.27+.05),head[1]+.07,head[2]+.11,.065,.075,.07,0x83faff,true);
+for(let i=0;i<d.legs;i++){let s=i%2?1:-1,u=(Math.floor(i/2)+.5)/Math.ceil(d.legs/2),a=axis(u),x=a[0]+s*w*.35,z=a[2],wave=Math.sin(t*(moving?8:2)+i*2)* (moving?.23:.035),k=[x+s*(.23+w*.23),cy*.52,z-wave*.25],foot=[x+s*(.29+w*.22),.09+Math.max(0,wave)*.4,z+wave];R([x,cy,z],k,.065+w*.055,co);R(k,foot,.05+w*.04,ac);E(...k,.09,.09,.09,third);E(...foot,.11,.07,.15,ac)}
+for(let i=0;i<d.tentacles;i++){let a=i*Math.PI*2/Math.max(1,d.tentacles),base=[Math.cos(a)*w*.35,cy-.12,Math.sin(a)*len*.3],last=base;for(let j=1;j<=6;j++){let u=j/6,pt=[base[0]+Math.cos(a)*u*.8+Math.sin(t*3+i+u*4)*u*.13,Math.max(.12,base[1]-u*.6)+Math.sin(t*2+i+u*3)*.08,base[2]+Math.sin(a)*u*.8];R(last,pt,.075*(1-u*.75),third);last=pt}}
+for(let i=0;i<d.wings;i++){let s=i%2?1:-1,u=.26+Math.floor(i/2)*.3,a=axis(u),flap=Math.sin(t*5+i*.2)*.35,span=.65+len*.28;Q([a,[a[0]+s*span,a[1]+.4+flap,a[2]-.12],[a[0]+s*span*.65,a[1]+.14+flap,a[2]-.65],[a[0]+s*.15,a[1],a[2]-.42]],ac);R(a,[a[0]+s*span,a[1]+.4+flap,a[2]-.12],.035,third)}
+for(let i=0;i<d.fins;i++){let u=.25+(i%3)*.23,a=axis(u),s=i%2?1:-1;Q([a,[a[0]+s*(w*.7+.4),a[1]+.18,a[2]-.24],[a[0]+s*w*.2,a[1],a[2]-.55]],third)}
+if(d.tail>.1){let last=back;for(let i=1;i<=8;i++){let u=i/8,pt=[back[0]+Math.sin(t*2+u*3)*u*d.curve*.35,back[1]+Math.sin(u*Math.PI)*d.curve*.35,back[2]-u*d.tail*.65];R(last,pt,.105*(1-u*.85),co);last=pt}}
+for(let i=0;i<d.horns;i++){let x=head[0]+(i-(d.horns-1)/2)*.19;R([x,head[1]+.12,head[2]],[x,head[1]+.48,head[2]+.13],.055,third)}
+for(let i=0;i<d.antennae;i++){let s=i%2?1:-1,a=[head[0]+s*.12,head[1]+.15,head[2]],b=[a[0]+s*.2,a[1]+.38,a[2]+.22];R(a,b,.025,ac);E(...b,.045,.045,.045,third,true)}
+if(d.shell>.4)for(let i=0;i<n;i++){let a=axis((i+.5)/n);E(a[0],a[1]+h*.31,a[2],w*.47,.08+d.shell*.12,len*.55/n,third)}
+}
+
+function creature(c,origin,angle,t,moving){if(c.dna)return genomicCreature(c,origin,angle,t,moving);const S=c.scale||1,P=c.proportions||[1,1,1],col=c.color,ac=c.accent||0x5cefff,metal=c.material==='alloy'?0x819bad:c.material==='shell'?0x536b80:col;const bob=c.locomotion==='hover'?.24*Math.sin(t*2):0;const tf=(x,y,z)=>add(origin,[(x*Math.cos(angle)+z*Math.sin(angle))*S,(y+bob)*S,(-x*Math.sin(angle)+z*Math.cos(angle))*S]);const E=(x,y,z,a,b,d,k=col,g=false)=>ell(tf(x,y,z),[a*S,b*S,d*S],k,angle,g,10);const B=(x,y,z,a,b,d,k=metal)=>box(tf(x,y,z),[a*S,b*S,d*S],k,angle);const R=(a,b,r,k=metal)=>rod(tf(...a),tf(...b),r*S,k);const Q=(pts,k=ac)=>polygon(pts.map(v=>tf(...v)),k,true);const eye=(x,y,z,r=.105)=>E(x,y,z,r,r,r,0x8ffaff,true);const wave=i=>moving?Math.sin(t*8+i)*.32:Math.sin(t*2+i)*.045;let cy=1.2,front=1;
 function leg(x,y,z,i,side,wide=false){let w=wave(i+side*2),foot=[x+side*(wide?.65:.16),.12+Math.max(0,w)*.6,z+w],knee=[x+side*(wide?.4:.12),y*.52,z-w*.3];R([x,y,z],knee,.13,metal);R(knee,foot,.10,col);E(...knee,.15,.15,.15,ac);E(...foot,.19,.10,.27,metal)}
 switch(c.form){case 'radial':cy=1.05;E(0,cy,0,.72*P[0],.44*P[1],.72*P[2]);E(0,cy+.36,0,.44,.22,.44,metal);for(let i=0;i<c.legs;i++){let a=i*2*Math.PI/c.legs,dx=Math.cos(a),dz=Math.sin(a),w=wave(i);let a1=[dx*.5,cy,dz*.5],b=[dx*1.15,cy+.24+w,dz*1.15],d=[dx*1.55,.13+Math.max(0,w),dz*1.55];R(a1,b,.13);R(b,d,.085,col);E(...b,.16,.16,.16,ac);eye(dx*.48,cy+.19,dz*.48,.08)}break;
 case 'ribbon':cy=.68;for(let i=0;i<c.segments;i++){let z=1.4-i*.48,x=Math.sin(i*.65+t*(moving?5:2))*.42,y=.65+.18*Math.sin(i*.8+t*3);E(x,y,z,.46*(1-i/c.segments*.55)*P[0],.34*P[1],.40,col);if(i%2===0)E(x,y+.28,z,.19,.12,.19,ac,true);Q([[x,y,z],[x+.65,y+.16,z-.32],[x+.3,y-.12,z-.5]],ac);Q([[x,y,z],[x-.65,y+.16,z-.32],[x-.3,y-.12,z-.5]],ac)}eye(-.18,.82,1.73);eye(.18,.82,1.73);front=1.4;break;
