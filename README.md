@@ -2,7 +2,7 @@
 
 # WMK GENESIS — CRAZY LABS
 
-**v0.5.0 — DNA modular** | Licença MIT
+**v0.5.1 — Alien Genome Expansion** | Licença MIT
 
 A ciência deu errado. A diversão deu certo.
 
@@ -47,3 +47,7 @@ genetics.js calcula atributos e anatomias; game.js renderiza e controla o jogo; 
 ## v0.5.0 — DNA por partes
 
 Oito módulos (tronco, cabeça, sensores, boca, membros, asas/propulsão, cauda, revestimento), perfis explícitos para as 40 matrizes e auditoria por módulo. Novas criaturas reutilizam seus módulos reais em cruzamentos. [Manual técnico e roteiro de testes](docs/dna-modular.html). Os modelos anteriores permanecem intactos.
+
+## v0.5.1 — Alien Genome Expansion
+
+52 matrizes iniciais: 40 anteriores e 12 híbridos fictícios pré-projetados com assistência de IA. [Catálogo e documentação](docs/alien-genomes.html). Novos perfis usam os oito módulos existentes. Não há IA generativa em tempo de execução.

@@ -32,7 +32,7 @@ $('clear').onclick=()=>{chosen=[];locks=[false,false,false];renderLocks();render
 $('lab').onclick=()=>setMode('lab');$('arena').onclick=()=>setMode('arena');$('reset').onclick=()=>{player={x:0,z:0,y:0,angle:0,vy:0};yaw=.65;pitch=.25;zoom=1};$('rotate').onclick=()=>yaw+=Math.PI/4;
 $('help').onclick=()=>$('manual').showModal();$('closehelp').onclick=()=>$('manual').close();
 function download(data,name){let u=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));let a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
-$('export').onclick=()=>{if(current)download(current,current.id+'.json')};$('backup').onclick=()=>download({version:'0.3.1',...save},'wmk-genome-bank.json');
+$('export').onclick=()=>{if(current)download(current,current.id+'.json')};$('backup').onclick=()=>download({version:'0.5.1',...save},'wmk-genome-bank.json');
 window.addEventListener('keydown',e=>{if(mode==='arena'&&['KeyW','KeyS','KeyA','KeyD','Space'].includes(e.code)){e.preventDefault();keys[e.code]=true}});window.addEventListener('keyup',e=>delete keys[e.code]);window.addEventListener('blur',()=>keys={});
 canvas.onpointerdown=e=>{if(mode==='lab'){drag={x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId)}};canvas.onpointermove=e=>{if(drag){yaw-=(e.clientX-drag.x)*.008;pitch=Math.max(-.15,Math.min(.9,pitch+(e.clientY-drag.y)*.005));drag={x:e.clientX,y:e.clientY}}};canvas.onpointerup=canvas.onpointercancel=()=>drag=null;canvas.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.65,Math.min(1.8,zoom*Math.exp(-e.deltaY*.001)))},{passive:false});
 $('search').oninput=renderUI;
