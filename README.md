@@ -78,3 +78,12 @@ Experimento separado do motor principal; recombinação ternária sem reposiçã
 ## Animal DNA Lab 2D
 
 [Laboratório drag-and-drop](labs/WMK-Animal-DNA-Lab.html): três matrizes, bingo por grupos de genes, seed, galeria e exportação. Vetores próprios; PNGs Kenney podem ser importados como referências, não são recortados automaticamente. Referência [Animal Pack CC0](https://kenney.nl/assets/animal-pack).
+
+## Full Body Forge v0.2.0 — curso e testes
+
+- [Laboratório de corpo inteiro](labs/WMK-Animal-DNA-Lab.html)
+- [Curso de genética procedural, matemática, código e exercícios](docs/full-body-forge.html)
+- [Roadmap Exotic Creature Studio](docs/full-body-roadmap.html)
+- `node tests/full-body.test.cjs` — 2.400 experimentos principais + 1.000 verificações de grafos adicionais.
+
+27 matrizes, 12 topologias e 18 atributos. SVG 2D; diversidade perceptiva e testes de navegador ainda pendentes.
