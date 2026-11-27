@@ -74,3 +74,7 @@ Estudos e propostas; motor permanece v0.6.0.
 - [Estudo e roteiro do bingo genético](docs/tgre.html)
 
 Experimento separado do motor principal; recombinação ternária sem reposição e ponderada.
+
+## Animal DNA Lab 2D
+
+[Laboratório drag-and-drop](labs/WMK-Animal-DNA-Lab.html): três matrizes, bingo por grupos de genes, seed, galeria e exportação. Vetores próprios; PNGs Kenney podem ser importados como referências, não são recortados automaticamente. Referência [Animal Pack CC0](https://kenney.nl/assets/animal-pack).
