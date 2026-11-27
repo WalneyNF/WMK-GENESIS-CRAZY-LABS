@@ -2,7 +2,7 @@
 
 # WMK GENESIS — CRAZY LABS
 
-**v0.3.1 — O despertar** | Licença MIT
+**v0.5.0 — DNA modular** | Licença MIT
 
 A ciência deu errado. A diversão deu certo.
 
@@ -43,3 +43,7 @@ genetics.js calcula atributos e anatomias; game.js renderiza e controla o jogo; 
 15 genes anatômicos por matriz; recombinação de valores contínuos e seleção parental de genes discretos, mutações auditáveis e superfície paramétrica. Botão Analisar DNA / herança mostra os três pais e o resultado. Criações antigas mantêm os modelos anteriores; quando utilizadas como matrizes, seus genes estruturais são aproximados. Ainda não é uma simulação física completa.
 
 [Documentação do DNA estrutural](docs/dna.html)
+
+## v0.5.0 — DNA por partes
+
+Oito módulos (tronco, cabeça, sensores, boca, membros, asas/propulsão, cauda, revestimento), perfis explícitos para as 40 matrizes e auditoria por módulo. Novas criaturas reutilizam seus módulos reais em cruzamentos. [Manual técnico e roteiro de testes](docs/dna-modular.html). Os modelos anteriores permanecem intactos.
