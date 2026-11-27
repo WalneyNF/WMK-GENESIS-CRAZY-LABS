@@ -1,3 +1,39 @@
+<p align="center"><img src="assets/logo.svg" width="850" alt="WMK Genesis Crazy Labs — Mutação digital"></p>
+
 # WMK GENESIS — CRAZY LABS
 
-Laboratório de vida artificial, mutações e criaturas procedurais. Projeto de Walney Moreira Klein — walneyk@hotmail.com. Licença MIT.
+**v0.3.1 — O despertar** | Licença MIT
+
+A ciência deu errado. A diversão deu certo.
+
+Laboratório de vida artificial: combine três matrizes, descubra uma espécie, observe seu nascimento e registre-a para novos cruzamentos.
+
+## Como jogar
+
+Baixe pelo botão Code → Download ZIP, extraia e execute INICIAR.bat ou abra index.html no navegador. Não precisa instalar bibliotecas. Opcionalmente, use `python -m http.server 8768` na pasta.
+
+## Recursos
+
+- 40 matrizes originais, 59.280 receitas ordenadas.
+- Chaos Forge gratuita com três roletas e travas.
+- Nascimento em cinco fases, partículas, feixes, anéis de energia e sons procedurais.
+- Registro de espécie com nome, categoria, descrição e genealogia.
+- Categorias personalizadas reutilizáveis no Banco Genético e nas roletas.
+- Prévia gratuita; 40 W$ somente ao confirmar o registro; modo debug.
+- Arena de cristais: W/S, A/D, Espaço. Mouse para orbitar e zoom.
+- Exportação JSON de genoma e coleção.
+
+## Documentação
+
+- [Guia e matemática das combinações](docs/index.html)
+- [Nascimento, áudio e classificação](docs/nascimento.html)
+
+## Arquitetura
+
+genetics.js calcula atributos e anatomias; game.js renderiza e controla o jogo; life.js coordena o nascimento, áudio e classificação. O banco utiliza localStorage. Exportação JSON ainda não possui importador. O gerador conserva oito topologias corporais, não um DNA estrutural completo. Não há integração LLM ou SQLite nesta versão.
+
+## Créditos
+
+**Walney Moreira Klein — walneyk@hotmail.com**
+
+[Licença MIT](LICENSE).
