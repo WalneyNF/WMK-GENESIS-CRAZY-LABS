@@ -55,3 +55,11 @@ Oito módulos (tronco, cabeça, sensores, boca, membros, asas/propulsão, cauda,
 ## v0.6.0 — Morfogênese experimental
 
 Novos genes de musculatura, pescoço, crânio, volume e simetria. [Manual técnico](docs/morphogenesis.html). Preserva as criações antigas; passada, crista e postura ainda não têm expressão visual completa.
+
+## Estudos e roadmap — 27/11/2026
+
+- [Genetic Chaos Engine: seeds, herança e mutações](docs/genetic-chaos.html)
+- [Prof. Sigma: metodologia e diversidade](docs/sigma-lab.html)
+- [Roadmap de desenvolvimento](docs/roadmap.html)
+
+Estudos e propostas; motor permanece v0.6.0.
