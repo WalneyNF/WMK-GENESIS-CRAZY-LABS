@@ -51,3 +51,7 @@ Oito módulos (tronco, cabeça, sensores, boca, membros, asas/propulsão, cauda,
 ## v0.5.1 — Alien Genome Expansion
 
 52 matrizes iniciais: 40 anteriores e 12 híbridos fictícios pré-projetados com assistência de IA. [Catálogo e documentação](docs/alien-genomes.html). Novos perfis usam os oito módulos existentes. Não há IA generativa em tempo de execução.
+
+## v0.6.0 — Morfogênese experimental
+
+Novos genes de musculatura, pescoço, crânio, volume e simetria. [Manual técnico](docs/morphogenesis.html). Preserva as criações antigas; passada, crista e postura ainda não têm expressão visual completa.
